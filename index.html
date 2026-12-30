@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5fff8"><meta name="description" content="Fisher AI — твоя офлайн-школа">
+<title>Fisher AI — Smart School</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="assets/fisher.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><img src="assets/fisher.svg" alt="Fisher mascot"><span>Fisher<span class="green"> AI</span></span></a>
+  <p class="side-caption">ОБУЧЕНИЕ</p>
+  <button class="nav active" data-page="dashboard"><img src="assets/icons/home.svg" alt="">Главная</button>
+  <button class="nav" data-page="subjects"><img src="assets/icons/book.svg" alt="">Все предметы</button>
+  <button class="nav" data-page="dictionary"><img src="assets/icons/notebook.svg" alt="">Мой словарь</button>
+  <button class="nav" data-page="progress"><img src="assets/icons/chart.svg" alt="">Мой прогресс</button>
+  <div class="side-bottom">
+    <div class="offline"><span></span><div><b>Офлайн-школа</b><small>Материалы на устройстве</small></div></div>
+    <div class="student"><div class="avatar">M</div><div><b>Мой профиль</b><small>Ученик Fisher</small></div></div>
+  </div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <button class="menu" id="menuBtn" aria-label="Открыть меню">☰</button>
+  <div class="crumb">Fisher AI <span>/</span> <b id="crumbName">Главная</b></div>
+  <div class="top-spacer"></div>
+  <div class="pill"><img src="assets/icons/flame.svg" alt=""> <b id="streak">0</b> <small>дней</small></div>
+  <div class="pill"><img src="assets/icons/star.svg" alt=""> <b id="xp">0</b> <small>XP</small></div>
+  <div class="avatar small">M</div>
+</header>
+
+<section class="page active" id="dashboard">
+  <div class="welcome"><div><p class="eyebrow">ТВОЯ УЧЁБА — ТВОИ ПРАВИЛА</p><h1>Привет, ученик!</h1><p class="muted">Выбирай предмет, учись и открывай новые знания.</p></div><img class="welcome-art" src="assets/fisher-study.svg" alt="Fisher учится за столом"></div>
+  <div class="hero">
+    <div><span class="tag">FISHER AI SMART SCHOOL</span><h2>Знания открывают<br>новые возможности.</h2><p>Уроки, задания и практика — в одном месте.</p><button class="primary" data-open="subjects">Перейти к предметам <span>→</span></button></div>
+    <img src="assets/hero-books.svg" alt="Книги и лампа" class="hero-art">
+  </div>
+  <div class="section-head"><div><p class="eyebrow">ТВОЯ ПРОГРАММА</p><h2>Популярные предметы</h2></div><button class="link-btn" data-open="subjects">Все предметы →</button></div>
+  <div class="subject-grid" id="homeSubjects"></div>
+  <div class="section-head"><div><p class="eyebrow">ЕЖЕДНЕВНАЯ ЦЕЛЬ</p><h2>Твой прогресс</h2></div></div>
+  <div class="metric-grid">
+    <div class="metric"><img src="assets/icons/star.svg" alt=""><div><small>Набрано опыта</small><b id="homeXP">0 XP</b></div></div>
+    <div class="metric"><img src="assets/icons/check.svg" alt=""><div><small>Завершено уроков</small><b id="homeLessons">0</b></div></div>
+    <div class="metric"><img src="assets/icons/book.svg" alt=""><div><small>Изучено терминов</small><b id="homeTerms">0</b></div></div>
+  </div>
+</section>
+
+<section class="page" id="subjects">
+  <div class="page-heading"><p class="eyebrow">ШКОЛЬНАЯ ПРОГРАММА</p><h1>Все предметы</h1><p class="muted">Выбери направление и начни свой урок.</p></div>
+  <div class="filters" id="filters">
+    <button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="exact">Точные науки</button><button class="filter" data-filter="nature">Естественные</button><button class="filter" data-filter="human">Гуманитарные</button><button class="filter" data-filter="tech">Технологии</button><button class="filter" data-filter="languages">Языки</button>
+  </div>
+  <div class="subject-grid all-subjects" id="allSubjects"></div>
+  <div class="lesson-panel" id="lessonPanel"><div class="empty"><img src="assets/fisher.svg" alt=""><h3>Выбери предмет</h3><p>Fisher подготовил для тебя учебный маршрут.</p></div></div>
+</section>
+
+<section class="page" id="dictionary">
+  <div class="page-heading"><p class="eyebrow">ТВОЯ БАЗА ЗНАНИЙ</p><h1>Мой словарь</h1><p class="muted">Сохраняй и повторяй новые термины.</p></div>
+  <div class="toolbar"><input id="termSearch" type="search" placeholder="Найти термин или перевод..."><select id="termFilter"><option value="all">Все предметы</option></select></div>
+  <div class="term-grid" id="termList"></div>
+</section>
+
+<section class="page" id="progress">
+  <div class="page-heading"><p class="eyebrow">ТВОИ ДОСТИЖЕНИЯ</p><h1>Мой прогресс</h1><p class="muted">Смотри, как растут твои знания.</p></div>
+  <div class="stats-grid"><div class="stat"><img src="assets/icons/star.svg" alt=""><small>Опыт</small><b id="statXP">0 XP</b></div><div class="stat"><img src="assets/icons/trophy.svg" alt=""><small>Уровень</small><b id="statLevel">1</b></div><div class="stat"><img src="assets/icons/flame.svg" alt=""><small>Серия</small><b id="statStreak">0 дней</b></div><div class="stat"><img src="assets/icons/check.svg" alt=""><small>Уроки</small><b id="statLessons">0</b></div></div>
+  <div class="progress-box"><h3>До следующего уровня</h3><div class="progress-label"><span id="levelLabel">Уровень 1</span><b id="levelCount">0 / 100 XP</b></div><div class="track"><div id="levelBar"></div></div></div>
+  <div class="progress-box"><h3>Твой учебный совет</h3><p class="muted">Занимайся понемногу каждый день. Регулярная практика помогает лучше запоминать материал.</p></div>
+</section>
+<footer>© 2026 Fisher AI <span>Твоя офлайн-школа</span></footer>
+</main></div>
+
+<div class="modal hidden" id="quizModal"><div class="quiz">
+  <div class="quiz-head"><button id="closeQuiz" aria-label="Закрыть">×</button><div class="quiz-track"><div id="quizBar"></div></div><b id="quizCount">1/5</b></div>
+  <div id="quizBody" class="quiz-body"></div><div id="feedback" class="feedback"></div><button id="quizAction" class="primary full" disabled>Проверить ответ</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>

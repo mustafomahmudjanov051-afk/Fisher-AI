@@ -1,0 +1,16 @@
+{
+  "name": "Fisher AI Smart School",
+  "short_name": "Fisher AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6fbf7",
+  "theme_color": "#f5fff8",
+  "icons": [
+    {
+      "src": "assets/fisher.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
